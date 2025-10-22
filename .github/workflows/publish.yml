@@ -1,0 +1,23 @@
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_call:
+
+jobs:
+
+  publish-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v1
+        with:
+          dotnet-version: 9.0.x
+      - name: Restore dependencies
+        run: dotnet restore "./Agencr.A2A.sln"
+      - name: Build
+        run: dotnet build "./Agencr.A2A.sln" --configuration Release --no-restore 
+      - name: Push
+        run: dotnet nuget push "./src/*/bin/Release/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate

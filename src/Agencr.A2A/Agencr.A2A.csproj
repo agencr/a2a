@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	<PublishAot>true</PublishAot>
+	<Title>Agencr A2A</Title>
+	<Company>AgencR</Company>
+	<Copyright>Copyright © 2025-Present AgencR. All rights reserved.</Copyright>
+	<Description>Extensions for the A2A (A2A) protocol.</Description>
+	<NeutralLanguage>en-US</NeutralLanguage>
+	<VersionPrefix>0.1.0</VersionPrefix>
+	<VersionSuffix></VersionSuffix>
+	<AssemblyVersion>$(VersionPrefix)</AssemblyVersion>
+	<AssemblyInformationalVersion>$(VersionPrefix)-$(VersionSuffix)</AssemblyInformationalVersion>
+	<FileVersion>$(VersionPrefix)</FileVersion>
+	<TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+	<GenerateDocumentationFile>true</GenerateDocumentationFile>
+	<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+	<IsPackable>true</IsPackable>
+	<PackageId>Agencr.A2A</PackageId>
+	<PackageTags>agencr;a2a;extensions</PackageTags>
+	<PackageReadmeFile>README.md</PackageReadmeFile>
+	<PackageProjectUrl>https://github.com/agencr/a2a</PackageProjectUrl>
+	<PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+	<PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+	<RepositoryUrl>https://github.com/agencr/a2a</RepositoryUrl>
+	<RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JsonSchema.Net" Version="7.4.0" />
+  </ItemGroup>
+
+</Project>
