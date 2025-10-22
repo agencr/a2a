@@ -1,0 +1,36 @@
+﻿name: PR Title Check
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+jobs:
+  pr-title-lint:
+    name: Validate PR Title
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: Check PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "Validating PR title: '$PR_TITLE'"
+
+          if [[ ! $PR_TITLE =~ ^(feat|fix|docs|style|refactor|test|chore):\ .+ ]]; then
+            echo "❌ Invalid PR title."
+            echo "PR titles must start with one of the following prefixes (all lowercase):"
+            echo "  feat:     new feature for the user, not a new feature for build script"
+            echo "  fix:      bug fix for the user, not a fix to a build script"
+            echo "  docs:     changes to the documentation"
+            echo "  style:    formatting, missing semi colons, etc; no production code change"
+            echo "  refactor: refactoring production code, e.g. renaming a variable"
+            echo "  test:     adding missing tests, refactoring tests; no production code change"
+            echo "  chore:    updating build tasks, config, etc; no production code change"
+            echo ""
+            echo "Example of a valid title: 'feat: add user login API'"
+            exit 1
+          fi
+          echo "✅ PR title is valid."
