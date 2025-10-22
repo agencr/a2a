@@ -16,8 +16,8 @@ jobs:
         with:
           dotnet-version: 9.0.x
       - name: Restore dependencies
-        run: dotnet restore "./Agencr.A2A.sln"
+        run: dotnet restore "./Agencr.A2A.slnx"
       - name: Build
-        run: dotnet build "./Agencr.A2A.sln" --configuration Release --no-restore 
+        run: dotnet build "./Agencr.A2A.slnx" --configuration Release --no-restore 
       - name: Push
         run: dotnet nuget push "./src/*/bin/Release/*.nupkg" --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate

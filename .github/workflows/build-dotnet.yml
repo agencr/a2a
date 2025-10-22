@@ -8,7 +8,7 @@ on:
   workflow_call:
 
 env:
-  SOLUTION: ./Agencr.A2A.sln
+  SOLUTION: ./Agencr.A2A.slnx
 
 jobs:
   build:
