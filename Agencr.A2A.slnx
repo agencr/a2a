@@ -9,8 +9,10 @@
   </Folder>
   <Folder Name="/.github/workflows/">
     <File Path=".github/workflows/build-dotnet.yml" />
+    <File Path=".github/workflows/pr-title-check.yml" />
     <File Path=".github/workflows/publish.yml" />
     <File Path=".github/workflows/release.yml" />
+    <File Path=".github/workflows/security-scans.yml" />
     <File Path=".github/workflows/versioning.yml" />
   </Folder>
   <Folder Name="/docs/">
