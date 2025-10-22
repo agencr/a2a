@@ -33,5 +33,4 @@ jobs:
             echo "Example of a valid title: 'feat: add user login API'"
             exit 1
           fi
-          
           echo "✅ PR title is valid."
